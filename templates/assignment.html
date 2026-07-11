@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment</title>
+    <link rel="stylesheet" href="{% static 'assignment.css' %}">
+</head>
+
+<body>
+
+    <h2>🤖 AI Assignment Generator...</h2>
+    
+
+    {% load static %}
+
+<div class="main-content">
+    <div class="header-section">
+        <span class="badge">AI Powered</span>
+        <h2>AI Assignment Generator</h2>
+        <p>Describe your topic in detail and let the AI do the heavy lifting.</p>
+    </div>
+
+    <form class="glass-form" method="post">
+        {% csrf_token %}
+        <textarea name="topic" placeholder="e.g. Write a 500-word essay on the impact of Artificial Intelligence on modern healthcare..."></textarea>
+        <button type="submit" class="submit-btn">Generate Content ✨</button>
+    </form>
+
+    {% if error %}
+    <div class="error-toast">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+    <div class="result-container">
+        <div class="result-header">
+            <h3>Generated Result</h3>
+            <button onclick="window.print()" class="print-btn">Print / PDF</button>
+        </div>
+        <div class="result-body">
+            {{ result|linebreaks }}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+
+
+</body>
+
+</html>
